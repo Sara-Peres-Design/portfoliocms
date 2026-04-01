@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sara Peres de Souza — Design Gráfico</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --teal:#3ecfb2;--cyan:#00c8e0;--coral:#f26b50;
+      --orange:#f5a623;--purple:#a474e0;
+      --off-white:rgba(255,255,255,0.85);--subtle:rgba(255,255,255,0.5);
+    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Jost',sans-serif;background:#0a1628;color:#fff;overflow-x:hidden;}
+    body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:0.4;}
+
+    nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;padding:1.4rem 4rem;background:rgba(10,22,40,0.6);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.07);}
+    .nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;letter-spacing:0.2em;color:#fff;text-decoration:none;}
+    .nav-logo span{color:var(--teal);}
+    .nav-links{display:flex;gap:2rem;list-style:none;}
+    .nav-links a{font-size:0.75rem;font-weight:300;letter-spacing:0.2em;text-transform:uppercase;color:var(--subtle);text-decoration:none;transition:color .3s;}
+    .nav-links a:hover{color:#fff;}
+
+    @media(pointer:fine){body{cursor:none;}#cursor{width:10px;height:10px;background:var(--teal);border-radius:50%;position:fixed;pointer-events:none;z-index:99999;mix-blend-mode:screen;}#cursor-ring{width:36px;height:36px;border:1px solid rgba(62,207,178,.5);border-radius:50%;position:fixed;pointer-events:none;z-index:99998;}}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes scrollPulse{0%,100%{opacity:.3}50%{opacity:.9}}
+    @keyframes gradShift{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+    @keyframes spinSpark{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+    .reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease;}
+    .reveal.visible{opacity:1;transform:translateY(0);}
+    .reveal-delay-1{transition-delay:.12s;}
+    .reveal-delay-2{transition-delay:.24s;}
+    .reveal-delay-3{transition-delay:.36s;}
+    .grad-text{background:linear-gradient(90deg,var(--teal),var(--cyan),var(--purple),var(--coral),var(--orange),var(--teal));background-size:300% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:gradShift 6s linear infinite;}
+    .spark{display:inline-block;width:12px;height:12px;background:var(--teal);clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);animation:spinSpark 4s linear infinite;}
+    .orb{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;}
+    section{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+
+    /* HERO */
+    #hero{flex-direction:column;text-align:center;padding:8rem 2rem 4rem;}
+    #hero .orb-1{width:700px;height:700px;background:radial-gradient(circle,#3ecfb2 0%,transparent 70%);top:-150px;left:-200px;opacity:.4;}
+    #hero .orb-2{width:600px;height:600px;background:radial-gradient(circle,#f26b50 0%,transparent 70%);top:-80px;right:-100px;opacity:.5;}
+    #hero .orb-3{width:500px;height:500px;background:radial-gradient(circle,#f5a623 0%,transparent 70%);bottom:0;left:40%;opacity:.3;}
+    #hero .orb-4{width:400px;height:400px;background:radial-gradient(circle,#a474e0 0%,transparent 70%);bottom:50px;right:5%;opacity:.25;}
+    .hero-eyebrow{font-size:.72rem;letter-spacing:.35em;text-transform:uppercase;color:var(--teal);margin-bottom:1.5rem;opacity:0;animation:fadeUp .8s .2s forwards;}
+    .hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(5rem,12vw,11rem);font-weight:300;line-height:.9;letter-spacing:-.02em;opacity:0;animation:fadeUp .9s .4s forwards;}
+    .hero-subtitle{font-size:.9rem;font-weight:200;letter-spacing:.3em;text-transform:uppercase;color:var(--subtle);margin-top:1.8rem;opacity:0;animation:fadeUp .9s .6s forwards;}
+    .hero-cta{display:inline-flex;align-items:center;gap:.7rem;margin-top:3.5rem;padding:.9rem 2.4rem;border:1px solid rgba(255,255,255,.25);border-radius:100px;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:#fff;text-decoration:none;backdrop-filter:blur(10px);background:rgba(255,255,255,.06);transition:all .3s;opacity:0;animation:fadeUp .9s .8s forwards;}
+    .hero-cta:hover{background:rgba(62,207,178,.2);border-color:var(--teal);}
+
+    /* FIX scroll-hint: full-width so it truly centers */
+    .scroll-hint{position:absolute;bottom:2.5rem;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:.5rem;font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--subtle);opacity:0;animation:fadeUp 1s 1.2s forwards;}
+    .scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,rgba(255,255,255,.5),transparent);animation:scrollPulse 2s ease-in-out infinite;}
+
+    /* SOBRE */
+    #sobre{padding:6rem 4rem;background:#0a1628;}
+    #sobre .orb-1{width:600px;height:600px;background:radial-gradient(circle,#3ecfb2 0%,transparent 70%);top:-100px;right:-200px;opacity:.2;}
+    #sobre .orb-2{width:500px;height:500px;background:radial-gradient(circle,#4a90d9 0%,transparent 70%);bottom:-100px;left:-100px;opacity:.16;}
+    .sobre-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;max-width:1100px;align-items:center;position:relative;z-index:1;}
+    .sobre-img-wrap{position:relative;}
+    .sobre-img-wrap::before{content:'';position:absolute;inset:-3px;background:linear-gradient(135deg,var(--teal),var(--coral),var(--purple));border-radius:4px;z-index:-1;}
+    /* FIX: show Sara's face correctly — object-position top, cropped image already corrected */
+    .sobre-img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;display:block;border-radius:2px;}
+    .section-label{font-size:.68rem;letter-spacing:.4em;text-transform:uppercase;color:var(--teal);margin-bottom:1.2rem;display:block;}
+    .section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,4.5rem);font-weight:300;line-height:1.05;margin-bottom:2rem;}
+    .section-title em{font-style:italic;color:var(--teal);}
+    .sobre-text{font-size:1rem;font-weight:200;line-height:1.9;color:var(--off-white);margin-bottom:1.5rem;}
+    .sobre-info{display:flex;flex-direction:column;gap:.7rem;font-size:.82rem;font-weight:300;color:var(--subtle);}
+    .sobre-info a{color:var(--teal);text-decoration:none;}
+    .sobre-info a:hover{text-decoration:underline;}
+    .skills-list{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem;}
+    .skill-tag{padding:.35rem 1rem;border:1px solid rgba(62,207,178,.35);border-radius:100px;font-size:.72rem;letter-spacing:.15em;color:var(--teal);text-transform:uppercase;}
+
+    /* PROJETOS */
+    #projetos{flex-direction:column;padding:8rem 4rem;background:linear-gradient(180deg,#0a1628 0%,#0c1a30 100%);}
+    #projetos .orb-1{width:700px;height:700px;background:radial-gradient(circle,#f26b50 0%,transparent 70%);top:0;right:-300px;opacity:.1;}
+    #projetos .orb-2{width:600px;height:600px;background:radial-gradient(circle,#3ecfb2 0%,transparent 70%);bottom:0;left:-300px;opacity:.1;}
+    .section-header{text-align:center;margin-bottom:5rem;position:relative;z-index:1;}
+    .divider-line{width:60px;height:1px;background:linear-gradient(to right,transparent,var(--teal),transparent);margin:1.5rem auto 0;}
+    .project-categories{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;max-width:1100px;width:100%;position:relative;z-index:1;}
+
+    /* FIX category cards: warm palette matching site aesthetic */
+    .category-card{display:block;text-decoration:none;border-radius:4px;overflow:hidden;position:relative;cursor:pointer;transition:all .5s cubic-bezier(.23,1,.32,1);padding:3rem 2.5rem 2.5rem;min-height:300px;}
+    .card-bg{position:absolute;inset:0;transition:opacity .5s;pointer-events:none;}
+
+    .cat-logos{background:linear-gradient(145deg,#0d2520,#091c18 60%,#0a1628);border:1px solid rgba(62,207,178,.14);}
+    .cat-logos:hover{border-color:rgba(62,207,178,.45);box-shadow:0 30px 80px rgba(62,207,178,.12);transform:translateY(-8px);}
+    .cat-logos .card-bg{background:radial-gradient(ellipse at 90% 10%,rgba(62,207,178,.22) 0%,transparent 65%);}
+    .cat-logos .cat-number,.cat-logos .cat-icon,.cat-logos .cat-arrow{color:var(--teal);}
+
+    .cat-identidade{background:linear-gradient(145deg,#231208,#180e06 60%,#0a1628);border:1px solid rgba(242,107,80,.14);}
+    .cat-identidade:hover{border-color:rgba(242,107,80,.45);box-shadow:0 30px 80px rgba(242,107,80,.12);transform:translateY(-8px);}
+    .cat-identidade .card-bg{background:radial-gradient(ellipse at 90% 10%,rgba(242,107,80,.24) 0%,transparent 65%);}
+    .cat-identidade .cat-number,.cat-identidade .cat-icon,.cat-identidade .cat-arrow{color:var(--coral);}
+
+    .cat-social{background:linear-gradient(145deg,#211904,#181304 60%,#0a1628);border:1px solid rgba(245,166,35,.14);}
+    .cat-social:hover{border-color:rgba(245,166,35,.45);box-shadow:0 30px 80px rgba(245,166,35,.12);transform:translateY(-8px);}
+    .cat-social .card-bg{background:radial-gradient(ellipse at 90% 10%,rgba(245,166,35,.24) 0%,transparent 65%);}
+    .cat-social .cat-number,.cat-social .cat-icon,.cat-social .cat-arrow{color:var(--orange);}
+
+    .cat-number{font-family:'Cormorant Garamond',serif;font-size:4rem;font-weight:300;line-height:1;margin-bottom:1rem;position:relative;z-index:1;opacity:.3;}
+    .cat-icon{font-size:2rem;margin-bottom:1.5rem;position:relative;z-index:1;animation:float 3s ease-in-out infinite;display:block;}
+    .cat-title{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300;margin-bottom:.8rem;position:relative;z-index:1;color:#fff;}
+    .cat-desc{font-size:.82rem;color:rgba(255,255,255,.5);font-weight:200;line-height:1.7;position:relative;z-index:1;}
+    .cat-arrow{display:inline-flex;align-items:center;gap:.5rem;margin-top:2rem;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;position:relative;z-index:1;transition:gap .3s;}
+    .category-card:hover .cat-arrow{gap:1rem;}
+
+    /* LOGOFÓLIO PREVIEW */
+    #logofólio{flex-direction:column;padding:8rem 4rem;background:linear-gradient(180deg,#0c1a30,#0a1628);}
+    #logofólio .orb-1{width:700px;height:700px;background:radial-gradient(circle,#f26b50 0%,transparent 70%);top:0;right:-200px;opacity:.1;}
+    #logofólio .orb-2{width:600px;height:600px;background:radial-gradient(circle,#3ecfb2 0%,transparent 70%);bottom:0;left:-200px;opacity:.1;}
+    .logo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:1100px;width:100%;position:relative;z-index:1;}
+    .logo-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:4px;padding:2.5rem 2rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;text-align:center;transition:all .4s;position:relative;overflow:hidden;cursor:default;}
+    .logo-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(62,207,178,.05),rgba(242,107,80,.05));opacity:0;transition:opacity .4s;}
+    .logo-card:hover{transform:translateY(-6px);border-color:rgba(62,207,178,.25);}
+    .logo-card:hover::before{opacity:1;}
+    .logo-img{max-height:80px;max-width:150px;object-fit:contain;}
+    .logo-name{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--subtle);}
+    .logo-year{font-size:.62rem;letter-spacing:.2em;color:rgba(255,255,255,.25);}
+
+    /* FOOTER */
+    footer{background:#060e1c;border-top:1px solid rgba(255,255,255,.05);padding:5rem 4rem;text-align:center;position:relative;overflow:hidden;}
+    footer .orb-1{width:500px;height:300px;background:radial-gradient(circle,#3ecfb2 0%,transparent 70%);top:-100px;left:50%;transform:translateX(-50%);opacity:.1;}
+    .footer-name{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,8vw,7rem);font-weight:300;letter-spacing:-.02em;line-height:1;position:relative;z-index:1;}
+    .footer-tagline{font-size:.75rem;letter-spacing:.35em;text-transform:uppercase;color:var(--subtle);margin-top:1rem;margin-bottom:3rem;position:relative;z-index:1;}
+    .footer-contact{display:flex;gap:3rem;justify-content:center;position:relative;z-index:1;flex-wrap:wrap;}
+    .footer-contact-item{display:flex;flex-direction:column;gap:.3rem;}
+    .footer-contact-label{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.3);}
+    .footer-contact-value{font-size:.88rem;color:var(--teal);text-decoration:none;font-weight:300;}
+    .footer-contact-value:hover{text-decoration:underline;}
+    .footer-bottom{margin-top:4rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.04);font-size:.65rem;letter-spacing:.2em;color:rgba(255,255,255,.2);position:relative;z-index:1;}
+
+    .nav-hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;background:none;border:none;cursor:pointer;padding:4px;}
+    .nav-hamburger span{display:block;width:22px;height:1px;background:rgba(255,255,255,.8);transition:transform .3s,opacity .3s;}
+    .nav-hamburger.open span:nth-child(1){transform:rotate(45deg) translateY(6px);}
+    .nav-hamburger.open span:nth-child(2){opacity:0;}
+    .nav-hamburger.open span:nth-child(3){transform:rotate(-45deg) translateY(-6px);}
+    @media(max-width:900px){
+      nav{padding:1.2rem 1.5rem;}
+      .nav-hamburger{display:flex;}
+      .nav-links{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(10,22,40,.97);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.07);padding:1.5rem 2rem;gap:0;}
+      .nav-links.open{display:flex;}
+      .nav-links li{border-bottom:1px solid rgba(255,255,255,.05);}
+      .nav-links li:last-child{border-bottom:none;}
+      .nav-links a{padding:.9rem 0;font-size:.8rem;display:block;}
+      #hero{padding-bottom:7rem;}
+      .sobre-grid{grid-template-columns:1fr;gap:2.5rem;}
+      .project-categories{grid-template-columns:1fr;}
+      .logo-grid{grid-template-columns:1fr 1fr;}
+      section{padding-left:1.5rem!important;padding-right:1.5rem!important;}
+    }
+  </style>
+</head>
+<body>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<nav>
+  <a href="#hero" class="nav-logo">Sara <span>Peres</span></a>
+  <button class="nav-hamburger" id="navHamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#projetos">Projetos</a></li>
+    <li><a href="pages/logofólio.html">Logofólio</a></li>
+    <li><a href="pages/identidade-visual.html">Identidade Visual</a></li>
+    <li><a href="pages/social-media.html">Social Media</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div><div class="orb orb-4"></div>
+  <p class="hero-eyebrow"><span class="spark"></span>&nbsp; Design Gráfico &nbsp;<span class="spark"></span></p>
+  <h1 class="hero-title"><span class="grad-text">PORT</span><br><span>FÓLIO</span></h1>
+  <p class="hero-subtitle">Sara Peres de Souza &nbsp;·&nbsp; Goiânia, GO</p>
+  <a href="#sobre" class="hero-cta">Explorar trabalhos ↓</a>
+  <div class="scroll-hint"><div class="scroll-line"></div>Deslize para baixo</div>
+</section>
+
+<section id="sobre">
+  <div class="orb orb-1"></div><div class="orb orb-2"></div>
+  <div class="sobre-grid reveal">
+    <div class="sobre-img-wrap">
+      <img src="assets/foto/sara.jpeg" alt="Sara Peres de Souza" class="sobre-img"/>
+    </div>
+    <div>
+      <span class="section-label">✦ Sobre mim</span>
+      <h2 class="section-title">Designer <em>criativa</em><br>e apaixonada</h2>
+      <p class="sobre-text">Formada em Design Gráfico pela UNIP Goiânia, atuo como freelancer e possuo experiência no meio corporativo. Minha missão é transformar ideias em identidades visuais marcantes, aliando criatividade à estratégia de comunicação.</p>
+      <p class="sobre-text">Em busca constante de novos desafios, desenvolvo projetos com total criatividade — do conceito à entrega final, cada detalhe é pensado para gerar impacto real.</p>
+      <div class="sobre-info">
+        <span style="color: white;">📍<b>Goiânia, Goiás</b></span>
+        <span>✉️ <a href="mailto:saraperes190@gmail.com" style="color:white;"><b>saraperes190@gmail.com</b></a></span>
+        <span>📱 <a href="https://wa.me/5562995504704" style="color: white;"><b>(62) 99550-4704</b></a></span>
+      </div>
+      <div class="skills-list">
+        <span class="skill-tag">Identidade Visual</span><span class="skill-tag">Logotipos</span>
+        <span class="skill-tag">Branding</span><span class="skill-tag">Social Media</span>
+        <span class="skill-tag">Design Gráfico</span><span class="skill-tag">Freelancer</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projetos">
+  <div class="orb orb-1"></div><div class="orb orb-2"></div>
+  <div style="max-width:1100px;width:100%;position:relative;z-index:1;">
+    <div class="section-header reveal">
+      <span class="section-label">✦ Portfólio</span>
+      <h2 class="section-title" style="display:block;">Meus <em>Projetos</em></h2>
+      <div class="divider-line"></div>
+      <p style="font-size:.85rem;color:var(--subtle);font-weight:200;margin-top:1.2rem;">Explore o trabalho por categoria</p>
+    </div>
+    <div class="project-categories">
+      <a href="pages/logofólio.html" class="category-card cat-logos reveal reveal-delay-1">
+        <div class="card-bg"></div>
+        <div class="cat-number">01</div>
+        <span class="cat-icon">✦</span>
+        <div class="cat-title">Logofólio</div>
+        <div class="cat-desc">Logotipos criados para pessoas, empresas e projetos acadêmicos — do conceito ao símbolo.</div>
+        <div class="cat-arrow">Ver projetos <span>→</span></div>
+      </a>
+      <a href="pages/identidade-visual.html" class="category-card cat-identidade reveal reveal-delay-2">
+        <div class="card-bg"></div>
+        <div class="cat-number">02</div>
+        <span class="cat-icon">◈</span>
+        <div class="cat-title">Identidade Visual</div>
+        <div class="cat-desc">Sistemas de marca completos: logo, paleta, tipografia, aplicações e mockups.</div>
+        <div class="cat-arrow">Ver projetos <span>→</span></div>
+      </a>
+      <a href="pages/social-media.html" class="category-card cat-social reveal reveal-delay-3">
+        <div class="card-bg"></div>
+        <div class="cat-number">03</div>
+        <span class="cat-icon">▣</span>
+        <div class="cat-title">Social Media</div>
+        <div class="cat-desc">Posts e conteúdo visual para redes sociais — criativos, estratégicos e orientados a resultado.</div>
+        <div class="cat-arrow">Ver projetos <span>→</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="logofólio">
+  <div class="orb orb-1"></div><div class="orb orb-2"></div>
+  <div style="max-width:1100px;width:100%;position:relative;z-index:1;">
+    <div class="section-header reveal">
+      <span class="section-label">✦ Logos</span>
+      <h2 class="section-title" style="display:block;">Logo<em>fólio</em></h2>
+      <div class="divider-line"></div>
+    </div>
+    <div class="logo-grid">
+      <div class="logo-card reveal reveal-delay-1"><img src="assets/logos/e_horizon.png" alt="E-Horizon" class="logo-img"/><div class="logo-name">E-Horizon Studio</div><div class="logo-year">2026</div></div>
+      <div class="logo-card reveal reveal-delay-2"><img src="assets/logos/jefferson.png" alt="Jefferson Peres" class="logo-img"/><div class="logo-name">Jefferson Peres</div><div class="logo-year">2025</div></div>
+      <div class="logo-card reveal reveal-delay-3"><img src="assets/logos/neetech.png" alt="Neetech" class="logo-img"/><div class="logo-name">Neetech</div><div class="logo-year">2026</div></div>
+      <div class="logo-card reveal reveal-delay-1"><img src="assets/logos/plume_care.png" alt="Plume Care" class="logo-img"/><div class="logo-name">Plume Care</div><div class="logo-year">2024</div></div>
+      <div class="logo-card reveal reveal-delay-2"><img src="assets/logos/br_bike.png" alt="BR Bike" class="logo-img"/><div class="logo-name">BR Bike</div><div class="logo-year">2025</div></div>
+      <div class="logo-card reveal reveal-delay-3"><img src="assets/logos/solsticio.png" alt="Solstício" class="logo-img"/><div class="logo-name">Solstício</div><div class="logo-year">2024</div></div>
+    </div>
+    <div style="text-align:center;margin-top:3rem;">
+      <a href="pages/logofólio.html" style="display:inline-flex;align-items:center;gap:.7rem;padding:.9rem 2.4rem;border:1px solid rgba(255,255,255,.25);border-radius:100px;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:#fff;text-decoration:none;background:rgba(255,255,255,.06);transition:all .3s;" onmouseover="this.style.background='rgba(62,207,178,.2)';this.style.borderColor='#3ecfb2'" onmouseout="this.style.background='rgba(255,255,255,.06)';this.style.borderColor='rgba(255,255,255,.25)'">Ver todos os logos →</a>
+    </div>
+  </div>
+</section>
+
+<footer id="contato">
+  <div class="orb orb-1"></div>
+  <div class="footer-name grad-text">Sara Peres</div>
+  <p class="footer-tagline">Design gráfico júnior &nbsp;·&nbsp; Goiânia, GO &nbsp;·&nbsp; Disponível para novos projetos</p>
+  <div class="footer-contact">
+    <div class="footer-contact-item"><span class="footer-contact-label">E-mail</span><a href="mailto:saraperes190@gmail.com" class="footer-contact-value">saraperes190@gmail.com</a></div>
+    <div class="footer-contact-item"><span class="footer-contact-label">WhatsApp</span><a href="https://wa.me/5562995504704" class="footer-contact-value">(62) 99550-4704</a></div>
+    <div class="footer-contact-item"><span class="footer-contact-label">Localização</span><span class="footer-contact-value" style="cursor:default;">Goiânia, Goiás — Brasil</span></div>
+  </div>
+  <div class="footer-bottom">© 2025 Sara Peres de Souza &nbsp;·&nbsp; Todos os direitos reservados</div>
+</footer>
+
+<script>
+  const cur=document.getElementById('cursor'),ring=document.getElementById('cursor-ring');
+  if(cur&&ring&&window.matchMedia('(pointer:fine)').matches){
+    let mx=0,my=0,rx=0,ry=0;
+    window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+    (function loop(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;
+      cur.style.left=mx-5+'px';cur.style.top=my-5+'px';
+      ring.style.left=rx-18+'px';ring.style.top=ry-18+'px';
+      requestAnimationFrame(loop);})();
+  }
+  const io=new IntersectionObserver(e=>e.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}}),{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  const hbg=document.getElementById('navHamburger'),navL=document.querySelector('.nav-links');
+  if(hbg&&navL){hbg.addEventListener('click',()=>{hbg.classList.toggle('open');navL.classList.toggle('open');});navL.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{hbg.classList.remove('open');navL.classList.remove('open');}));}
+</script>
+</body>
+</html>

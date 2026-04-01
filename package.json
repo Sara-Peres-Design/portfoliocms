@@ -1,0 +1,25 @@
+{
+  "name": "portfolio-sara-peres",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "^14.2.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "sanity": "^3.40.0",
+    "next-sanity": "^9.4.0",
+    "@sanity/image-url": "^1.0.2",
+    "@sanity/vision": "^3.40.0"
+  },
+  "devDependencies": {
+    "typescript": "^5",
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18"
+  }
+}
